@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Litmus-NVR</Name>
+  <Repository>ghcr.io/grablo/litmus-nvr:latest</Repository>
+  <Registry>https://github.com/grablo/litmus-docker/pkgs/container/litmus-nvr</Registry>
+  <Network>host</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/grablo/litmus-unraid/issues</Support>
+  <Project>https://litmusnvr.com</Project>
+  <Overview>Free AI NVR for the IP cameras you already have. Records ONVIF and RTSP cameras, detects people, vehicles, animals, faces and license plates, and turns each detection into a card you can follow across cameras. Search by appearance or by text (for example "person in a blue jacket"). Cameras on your network are found automatically.
+
+Everything works on your local network without an account. Open the WebUI (port 8128) and enter the setup code from the container log. For remote viewing, add the device at app.litmusnvr.com with a free account.
+
+Home Assistant: Unraid already runs an mDNS responder, so this template turns off the one in the container (LITMUS_AVAHI=0). Add Litmus in Home Assistant by its address.</Overview>
+  <Category>Security: HomeAutomation: AI:</Category>
+  <WebUI>http://[IP]:[PORT:8128]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/grablo/litmus-unraid/main/templates/litmus-nvr.xml</TemplateURL>
+  <Icon>https://litmusnvr.com/icons/icon-512.png</Icon>
+  <ReadMe>https://raw.githubusercontent.com/grablo/litmus-docker/main/README.md</ReadMe>
+  <ExtraParams>--stop-timeout 30</ExtraParams>
+  <ExtraSearchTerms>nvr cctv camera security surveillance onvif rtsp recording detection face license plate frigate blue iris</ExtraSearchTerms>
+  <Requires>Network cameras (ONVIF or RTSP). Internet access to download AI models on first use.</Requires>
+  <License>Proprietary (free to use)</License>
+  <Screenshot>https://litmusnvr.com/static/manual/spot/people-en.png</Screenshot>
+  <Screenshot>https://litmusnvr.com/static/manual/spot/journey-en.png</Screenshot>
+  <Screenshot>https://litmusnvr.com/static/manual/spot/live-en.png</Screenshot>
+  <Video>https://www.youtube.com/watch?v=IPcmJylcRj4</Video>
+  <Config Name="Recordings and history" Target="/var/litmus" Default="/mnt/user/appdata/litmus/data" Mode="rw" Description="Recordings, history and search index. This grows with the number of cameras. Point it at a share with enough space." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/litmus/data</Config>
+  <Config Name="Settings" Target="/etc/litmus" Default="/mnt/user/appdata/litmus/config" Mode="rw" Description="Settings, including encrypted values." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/litmus/config</Config>
+  <Config Name="Device identity" Target="/data" Default="/mnt/user/appdata/litmus/id" Mode="rw" Description="Keep this so the container stays the same device." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/litmus/id</Config>
+  <Config Name="Encryption keys" Target="/var/lib/.syscache-litmus" Default="/mnt/user/appdata/litmus/secure" Mode="rw" Description="Keys for the encrypted settings. Keep it together with Settings." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/litmus/secure</Config>
+  <Config Name="Logs" Target="/var/log/litmus" Default="/mnt/user/appdata/litmus/log" Mode="rw" Description="Log files." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/litmus/log</Config>
+  <Config Name="Detection models" Target="/usr/share/litmus/vision" Default="/mnt/user/appdata/litmus/models/vision" Mode="rw" Description="AI detection models." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/litmus/models/vision</Config>
+  <Config Name="License plate models" Target="/usr/share/litmus/lpr" Default="/mnt/user/appdata/litmus/models/lpr" Mode="rw" Description="License plate recognition models." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/litmus/models/lpr</Config>
+  <Config Name="Text-to-speech models" Target="/usr/share/litmus/tts" Default="/mnt/user/appdata/litmus/models/tts" Mode="rw" Description="Text-to-speech models." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/litmus/models/tts</Config>
+  <Config Name="Speech recognition models" Target="/usr/share/litmus/stt" Default="/mnt/user/appdata/litmus/models/stt" Mode="rw" Description="Speech recognition models." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/litmus/models/stt</Config>
+  <Config Name="Zigbee" Target="/usr/lib/litmus/zigbee" Default="/mnt/user/appdata/litmus/zigbee" Mode="rw" Description="Zigbee runtime and paired devices." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/litmus/zigbee</Config>
+  <Config Name="mDNS in container" Target="LITMUS_AVAHI" Default="0" Mode="" Description="0 = off (Unraid already runs avahi-daemon). Add Litmus in Home Assistant by its address." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+</Container>

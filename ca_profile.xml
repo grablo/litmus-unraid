@@ -1,0 +1,9 @@
+<CommunityApplications>
+  <Profile>
+    Unraid template for Litmus NVR, a free AI NVR for IP cameras (https://litmusnvr.com). Report template problems in this repository's Issues. The container image is built from https://github.com/grablo/litmus-docker.
+  </Profile>
+  <Icon>https://litmusnvr.com/icons/icon-512.png</Icon>
+  <WebPage>https://litmusnvr.com</WebPage>
+  <Photo>https://litmusnvr.com/static/manual/spot/people-en.png</Photo>
+  <Video>https://www.youtube.com/watch?v=IPcmJylcRj4</Video>
+</CommunityApplications>

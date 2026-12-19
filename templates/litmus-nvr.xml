@@ -16,15 +16,15 @@ Home Assistant: Unraid already runs an mDNS responder, so this template turns of
   <Category>Security: HomeAutomation: AI:</Category>
   <WebUI>http://[IP]:[PORT:8128]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/grablo/litmus-unraid/main/templates/litmus-nvr.xml</TemplateURL>
-  <Icon>https://litmusnvr.com/icons/icon-512.png</Icon>
+  <Icon>https://raw.githubusercontent.com/grablo/litmus-unraid/main/images/shared-icon-512-icon.png</Icon>
   <ReadMe>https://raw.githubusercontent.com/grablo/litmus-docker/main/README.md</ReadMe>
   <ExtraParams>--stop-timeout 30</ExtraParams>
   <ExtraSearchTerms>nvr cctv camera security surveillance onvif rtsp recording detection face license plate frigate blue iris</ExtraSearchTerms>
   <Requires>Network cameras (ONVIF or RTSP). Internet access to download AI models on first use.</Requires>
   <License>Proprietary (free to use)</License>
-  <Screenshot>https://litmusnvr.com/static/manual/spot/people-en.png</Screenshot>
-  <Screenshot>https://litmusnvr.com/static/manual/spot/journey-en.png</Screenshot>
-  <Screenshot>https://litmusnvr.com/static/manual/spot/live-en.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/grablo/litmus-unraid/main/images/shared-people-en-photo.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/grablo/litmus-unraid/main/images/litmus-nvr-screenshot.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/grablo/litmus-unraid/main/images/litmus-nvr-screenshot-2.png</Screenshot>
   <Video>https://www.youtube.com/watch?v=IPcmJylcRj4</Video>
   <Config Name="Recordings and history" Target="/var/litmus" Default="/mnt/user/appdata/litmus/data" Mode="rw" Description="Recordings, history, search index, AI models and registered faces. This grows with the number of cameras. Point it at a share with enough space." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/litmus/data</Config>
   <Config Name="Settings" Target="/etc/litmus" Default="/mnt/user/appdata/litmus/config" Mode="rw" Description="Settings, including encrypted values." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/litmus/config</Config>
